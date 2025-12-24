@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gravity &amp; Motion Explorer</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    .orbit-animation {
+      animation: orbit 4s linear infinite;
+    }
+    
+    @keyframes orbit {
+      from { transform: rotate(0deg) translateX(60px) rotate(0deg); }
+      to { transform: rotate(360deg) translateX(60px) rotate(-360deg); }
+    }
+    
+    .fall-animation {
+      animation: fall 2s ease-in infinite;
+    }
+    
+    @keyframes fall {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(150px); }
+    }
+    
+    .planet-orbit {
+      animation: ellipse-orbit 6s linear infinite;
+    }
+    
+    @keyframes ellipse-orbit {
+      from { offset-distance: 0%; }
+      to { offset-distance: 100%; }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full overflow-auto">
+  <div class="app-wrapper w-full min-h-full" id="mainWrapper"><!-- Header -->
+   <header class="header-section text-center py-12 px-6">
+    <h1 class="main-heading text-5xl font-bold mb-4" id="mainTitle">Gravity &amp; Motion Explorer</h1>
+    <p class="subtitle-text text-xl" id="subtitle">Understanding the Forces That Shape Our Universe</p>
+   </header><!-- Main Content -->
+   <main class="max-w-6xl mx-auto px-6 pb-16"><!-- Section 1: Gravitation -->
+    <section class="content-card rounded-2xl p-8 mb-8 shadow-lg">
+     <h2 class="section-heading text-3xl font-bold mb-4">🌍 What is Gravitation?</h2>
+     <p class="body-text text-lg mb-4">Gravitation is the force of attraction between any two objects with mass. Every object in the universe pulls on every other object! The more massive the objects and the closer they are, the stronger the gravitational pull.</p>
+     <div class="visual-demo p-6 rounded-xl mt-6 flex justify-center items-center" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 200px;">
+      <div class="relative">
+       <div class="text-center">
+        <div class="inline-block bg-yellow-400 rounded-full p-8 text-4xl mb-4">
+         ☀️
+        </div>
+        <div class="text-white font-semibold">
+         Sun (Large Mass)
+        </div>
+       </div>
+       <div class="absolute left-32 top-12">
+        <svg width="100" height="50" class="arrow-svg"><defs>
+          <marker id="arrowhead" markerwidth="10" markerheight="10" refx="9" refy="3" orient="auto">
+           <polygon points="0 0, 10 3, 0 6" fill="white" />
+          </marker>
+         </defs> <line x1="0" y1="25" x2="90" y2="25" stroke="white" stroke-width="2" marker-end="url(#arrowhead)" />
+        </svg>
+       </div>
+       <div class="absolute left-60 top-0 text-center">
+        <div class="inline-block bg-blue-400 rounded-full p-4 text-2xl mb-4">
+         🌍
+        </div>
+        <div class="text-white font-semibold">
+         Earth (Smaller Mass)
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="formula-box mt-6 p-4 rounded-lg">
+      <p class="text-center formula-text text-lg font-mono">F ∝ (m₁ × m₂) / r²</p>
+     </div>
+    </section><!-- Section 2: Kepler's Laws -->
+    <section class="content-card rounded-2xl p-8 mb-8 shadow-lg">
+     <h2 class="section-heading text-3xl font-bold mb-4">🪐 Kepler's Three Laws of Planetary Motion</h2>
+     <div class="mb-6">
+      <h3 class="law-heading text-xl font-bold mb-2">1️⃣ Law of Orbits (Elliptical Orbits)</h3>
+      <p class="body-text text-lg mb-4">Planets move in elliptical (oval-shaped) orbits with the Sun at one focus point.</p>
+      <div class="visual-demo p-6 rounded-xl" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+       <svg width="100%" height="150" viewbox="0 0 300 150"><ellipse cx="150" cy="75" rx="120" ry="50" fill="none" stroke="white" stroke-width="2" stroke-dasharray="5,5" /> <circle cx="100" cy="75" r="15" fill="#FDB813" /> <text x="100" y="105" fill="white" text-anchor="middle" font-size="12">
+         Sun
+        </text> <circle cx="200" cy="75" r="8" fill="#4299E1" /> <text x="200" y="95" fill="white" text-anchor="middle" font-size="12">
+         Planet
+        </text>
+       </svg>
+      </div>
+     </div>
+     <div class="mb-6">
+      <h3 class="law-heading text-xl font-bold mb-2">2️⃣ Law of Areas (Equal Areas in Equal Times)</h3>
+      <p class="body-text text-lg">A line connecting the planet to the Sun sweeps out equal areas in equal time periods. This means planets move faster when closer to the Sun!</p>
+     </div>
+     <div>
+      <h3 class="law-heading text-xl font-bold mb-2">3️⃣ Law of Periods (Time Squared = Distance Cubed)</h3>
+      <p class="body-text text-lg mb-2">The square of a planet's orbital period is proportional to the cube of its average distance from the Sun.</p>
+      <div class="formula-box p-4 rounded-lg">
+       <p class="text-center formula-text text-lg font-mono">T² ∝ r³</p>
+      </div>
+     </div>
+    </section><!-- Section 3: Acceleration Due to Gravity -->
+    <section class="content-card rounded-2xl p-8 mb-8 shadow-lg">
+     <h2 class="section-heading text-3xl font-bold mb-4">⬇️ Acceleration Due to Earth's Gravity (g)</h2>
+     <p class="body-text text-lg mb-4">Earth pulls objects toward its center with an acceleration of approximately 9.8 m/s². This means that for every second an object falls, its velocity increases by 9.8 meters per second!</p>
+     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="formula-box p-6 rounded-lg">
+       <h3 class="law-heading text-xl font-bold mb-3">The Formula:</h3>
+       <p class="formula-text text-2xl font-mono text-center mb-2">g = GM/R²</p>
+       <p class="body-text text-sm mt-4">Where:</p>
+       <ul class="body-text text-sm list-disc ml-6">
+        <li>G = Universal gravitational constant</li>
+        <li>M = Mass of Earth</li>
+        <li>R = Radius of Earth</li>
+       </ul>
+      </div>
+      <div class="visual-demo p-6 rounded-xl flex items-center justify-center" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+       <div class="text-center">
+        <div class="text-6xl mb-2">
+         🏀
+        </div>
+        <div class="text-white font-bold text-xl">
+         g = 9.8 m/s²
+        </div>
+        <div class="text-white mt-2">
+         Same for all objects!
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Section 4: Free Fall -->
+    <section class="content-card rounded-2xl p-8 mb-8 shadow-lg">
+     <h2 class="section-heading text-3xl font-bold mb-4">🪂 Free Fall</h2>
+     <p class="body-text text-lg mb-4">Free fall occurs when gravity is the only force acting on an object (ignoring air resistance). All objects fall at the same rate regardless of their mass!</p>
+     <div class="visual-demo p-8 rounded-xl relative" style="background: linear-gradient(135deg, #30cfd0 0%, #330867 100%); min-height: 250px;">
+      <div class="flex justify-around items-start h-48">
+       <div class="text-center">
+        <div class="fall-animation text-4xl">
+         🪶
+        </div>
+        <p class="text-white font-semibold mt-2">Feather</p>
+       </div>
+       <div class="text-center">
+        <div class="fall-animation text-4xl">
+         🏐
+        </div>
+        <p class="text-white font-semibold mt-2">Ball</p>
+       </div>
+       <div class="text-center">
+        <div class="fall-animation text-4xl">
+         🔨
+        </div>
+        <p class="text-white font-semibold mt-2">Hammer</p>
+       </div>
+      </div>
+      <p class="text-white text-center mt-4 font-bold">In vacuum: All fall at the same rate!</p>
+     </div>
+     <div class="formula-box mt-6 p-4 rounded-lg">
+      <p class="body-text text-center"><span class="font-bold">Equations of Motion:</span><br><span class="formula-text font-mono">v = u + gt</span> | <span class="formula-text font-mono">s = ut + ½gt²</span> | <span class="formula-text font-mono">v² = u�� + 2gs</span></p>
+     </div>
+    </section><!-- Section 5: Circular Motion & Centripetal Force -->
+    <section class="content-card rounded-2xl p-8 mb-8 shadow-lg">
+     <h2 class="section-heading text-3xl font-bold mb-4">🔄 Circular Motion &amp; Centripetal Force</h2>
+     <p class="body-text text-lg mb-4">When an object moves in a circle, it needs a force directed toward the center to keep it in that circular path. This is called centripetal force!</p>
+     <div class="visual-demo p-8 rounded-xl" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
+      <div class="relative flex justify-center items-center" style="height: 200px;">
+       <div class="bg-yellow-300 rounded-full p-4 text-3xl">
+        ⭐
+       </div>
+       <div class="orbit-animation absolute bg-blue-400 rounded-full p-3 text-2xl">
+        🛰️
+       </div>
+      </div>
+      <p class="text-center mt-4 font-bold action-text">Satellite orbiting due to centripetal force!</p>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+      <div class="formula-box p-4 rounded-lg">
+       <p class="text-center font-bold mb-2 body-text">Centripetal Force:</p>
+       <p class="text-center formula-text text-xl font-mono">F = mv²/r</p>
+      </div>
+      <div class="formula-box p-4 rounded-lg">
+       <p class="text-center font-bold mb-2 body-text">For Orbital Motion:</p>
+       <p class="text-center formula-text text-xl font-mono">F = GMm/r²</p>
+      </div>
+     </div>
+     <p class="body-text text-lg mt-4">💡 <strong>Key Insight:</strong> For satellites and planets, the gravitational force provides the necessary centripetal force to keep them in orbit!</p>
+    </section><!-- Section 6: Newton's Universal Law -->
+    <section class="content-card rounded-2xl p-8 mb-8 shadow-lg">
+     <h2 class="section-heading text-3xl font-bold mb-4">⚖️ Newton's Universal Law of Gravitation</h2>
+     <p class="body-text text-lg mb-4">Newton discovered that every object in the universe attracts every other object with a force that depends on their masses and the distance between them.</p>
+     <div class="formula-box p-8 rounded-lg mb-6">
+      <p class="formula-text text-3xl font-mono text-center mb-4">F = G(m₁m₂)/r²</p>
+      <div class="body-text text-lg">
+       <p class="mb-2"><strong>Where:</strong></p>
+       <ul class="list-disc ml-6 space-y-1">
+        <li><strong>F</strong> = Gravitational force between objects</li>
+        <li><strong>G</strong> = 6.674 × 10⁻¹¹ N⋅m²/kg² (Universal constant)</li>
+        <li><strong>m₁, m₂</strong> = Masses of the two objects</li>
+        <li><strong>r</strong> = Distance between centers of the objects</li>
+       </ul>
+      </div>
+     </div>
+     <div class="insight-box p-6 rounded-xl">
+      <p class="body-text text-lg"><strong>🎯 Important Points:</strong></p>
+      <ul class="body-text list-disc ml-6 mt-2 space-y-2">
+       <li>Gravitational force is always attractive (never repulsive)</li>
+       <li>It acts along the line joining the centers of two objects</li>
+       <li>It's a very weak force unless at least one object has huge mass</li>
+       <li>Doubling the distance makes the force 4 times weaker (inverse square law)</li>
+      </ul>
+     </div>
+    </section><!-- Section 7: Escape Velocity -->
+    <section class="content-card rounded-2xl p-8 mb-8 shadow-lg">
+     <h2 class="section-heading text-3xl font-bold mb-4">🚀 Escape Velocity</h2>
+     <p class="body-text text-lg mb-4">Escape velocity is the minimum speed needed for an object to break free from a planet's gravitational pull without any further propulsion. For Earth, this is about 11.2 km/s (40,320 km/h)!</p>
+     <div class="visual-demo p-8 rounded-xl mb-6" style="background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);">
+      <div class="text-center">
+       <div class="text-6xl mb-4">
+        🚀
+       </div>
+       <p class="text-white text-2xl font-bold mb-2">v<sub>escape</sub> = 11.2 km/s</p>
+       <p class="text-white">for Earth</p>
+      </div>
+     </div>
+     <div class="formula-box p-6 rounded-lg mb-6">
+      <p class="formula-text text-2xl font-mono text-center mb-4">v<sub>e</sub> = √(2GM/R)</p>
+      <div class="body-text">
+       <p class="mb-2"><strong>Where:</strong></p>
+       <ul class="list-disc ml-6">
+        <li><strong>v<sub>e</sub></strong> = Escape velocity</li>
+        <li><strong>G</strong> = Universal gravitational constant</li>
+        <li><strong>M</strong> = Mass of the planet</li>
+        <li><strong>R</strong> = Radius of the planet</li>
+       </ul>
+      </div>
+     </div>
+     <div class="comparison-box p-6 rounded-xl">
+      <h3 class="law-heading text-xl font-bold mb-3">Escape Velocities for Different Bodies:</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+       <div class="text-center p-4 planet-card rounded-lg">
+        <div class="text-4xl mb-2">
+         🌙
+        </div>
+        <p class="font-bold body-text">Moon</p>
+        <p class="action-text">2.4 km/s</p>
+       </div>
+       <div class="text-center p-4 planet-card rounded-lg">
+        <div class="text-4xl mb-2">
+         🌍
+        </div>
+        <p class="font-bold body-text">Earth</p>
+        <p class="action-text">11.2 km/s</p>
+       </div>
+       <div class="text-center p-4 planet-card rounded-lg">
+        <div class="text-4xl mb-2">
+         ☀️
+        </div>
+        <p class="font-bold body-text">Sun</p>
+        <p class="action-text">618 km/s</p>
+       </div>
+      </div>
+     </div>
+     <div class="insight-box p-6 rounded-xl mt-6">
+      <p class="body-text text-lg"><strong>💡 Fun Fact:</strong> Escape velocity doesn't depend on the mass of the object being launched - a feather and a rocket need the same speed to escape Earth's gravity (ignoring air resistance)!</p>
+     </div>
+    </section><!-- Practice Problems Section -->
+    <section class="content-card rounded-2xl p-8 mb-8 shadow-lg">
+     <h2 class="section-heading text-3xl font-bold mb-4 text-center">📝 Practice Problems for SSC Students</h2>
+     <p class="body-text text-lg mb-6 text-center">Test your understanding with these Maharashtra SSC board style questions!</p><!-- Problem 1 -->
+     <div class="problem-card p-6 rounded-xl mb-6">
+      <div class="flex items-start gap-3 mb-4"><span class="problem-number font-bold text-xl">Q1.</span>
+       <p class="body-text text-lg flex-1">A stone is dropped from a height of 45 meters. Calculate the time taken to reach the ground and its final velocity. (Take g = 10 m/s²)</p>
+      </div><button class="show-solution-btn px-6 py-2 rounded-lg font-semibold transition-all" onclick="toggleSolution(1)"> Show Solution </button>
+      <div id="solution-1" class="solution-box mt-4 p-4 rounded-lg" style="display: none;">
+       <p class="body-text mb-2"><strong>Given:</strong> h = 45 m, u = 0 m/s, g = 10 m/s²</p>
+       <p class="body-text mb-2"><strong>To find:</strong> Time (t) and final velocity (v)</p>
+       <p class="body-text mb-2"><strong>Using:</strong> s = ut + ½gt²</p>
+       <p class="body-text mb-2">45 = 0 + ½ × 10 × t²</p>
+       <p class="body-text mb-2">45 = 5t²</p>
+       <p class="body-text mb-2">t² = 9</p>
+       <p class="body-text mb-3"><strong>t = 3 seconds</strong></p>
+       <p class="body-text mb-2"><strong>Using:</strong> v = u + gt</p>
+       <p class="body-text mb-2">v = 0 + 10 × 3</p>
+       <p class="body-text"><strong>v = 30 m/s</strong></p>
+      </div>
+     </div><!-- Problem 2 -->
+     <div class="problem-card p-6 rounded-xl mb-6">
+      <div class="flex items-start gap-3 mb-4"><span class="problem-number font-bold text-xl">Q2.</span>
+       <p class="body-text text-lg flex-1">Calculate the gravitational force between two objects of masses 50 kg and 100 kg separated by a distance of 2 meters. (G = 6.67 × 10⁻¹¹ N⋅m²/kg²)</p>
+      </div><button class="show-solution-btn px-6 py-2 rounded-lg font-semibold transition-all" onclick="toggleSolution(2)"> Show Solution </button>
+      <div id="solution-2" class="solution-box mt-4 p-4 rounded-lg" style="display: none;">
+       <p class="body-text mb-2"><strong>Given:</strong> m₁ = 50 kg, m₂ = 100 kg, r = 2 m</p>
+       <p class="body-text mb-2">G = 6.67 × 10⁻¹¹ N⋅m²/kg²</p>
+       <p class="body-text mb-2"><strong>Using:</strong> F = G(m₁m₂)/r²</p>
+       <p class="body-text mb-2">F = (6.67 × 10⁻¹¹ × 50 × 100) / (2)²</p>
+       <p class="body-text mb-2">F = (6.67 × 10⁻¹¹ × 5000) / 4</p>
+       <p class="body-text mb-2">F = 3.335 × 10⁻⁷ / 4</p>
+       <p class="body-text"><strong>F = 8.34 × 10⁻⁸ N</strong></p>
+      </div>
+     </div><!-- Problem 3 -->
+     <div class="problem-card p-6 rounded-xl mb-6">
+      <div class="flex items-start gap-3 mb-4"><span class="problem-number font-bold text-xl">Q3.</span>
+       <p class="body-text text-lg flex-1">A satellite is revolving around Earth at a height of 400 km from the surface. If the radius of Earth is 6400 km, find the distance of the satellite from Earth's center.</p>
+      </div><button class="show-solution-btn px-6 py-2 rounded-lg font-semibold transition-all" onclick="toggleSolution(3)"> Show Solution </button>
+      <div id="solution-3" class="solution-box mt-4 p-4 rounded-lg" style="display: none;">
+       <p class="body-text mb-2"><strong>Given:</strong> Height from surface (h) = 400 km</p>
+       <p class="body-text mb-2">Radius of Earth (R) = 6400 km</p>
+       <p class="body-text mb-2"><strong>To find:</strong> Distance from center (r)</p>
+       <p class="body-text mb-2">r = R + h</p>
+       <p class="body-text mb-2">r = 6400 + 400</p>
+       <p class="body-text"><strong>r = 6800 km</strong></p>
+      </div>
+     </div><!-- Problem 4 -->
+     <div class="problem-card p-6 rounded-xl mb-6">
+      <div class="flex items-start gap-3 mb-4"><span class="problem-number font-bold text-xl">Q4.</span>
+       <p class="body-text text-lg flex-1">An object is thrown upward with a velocity of 20 m/s. Calculate the maximum height reached and the time taken to reach that height. (g = 10 m/s²)</p>
+      </div><button class="show-solution-btn px-6 py-2 rounded-lg font-semibold transition-all" onclick="toggleSolution(4)"> Show Solution </button>
+      <div id="solution-4" class="solution-box mt-4 p-4 rounded-lg" style="display: none;">
+       <p class="body-text mb-2"><strong>Given:</strong> u = 20 m/s, v = 0 m/s (at max height), g = 10 m/s²</p>
+       <p class="body-text mb-2"><strong>For time:</strong> v = u - gt</p>
+       <p class="body-text mb-2">0 = 20 - 10t</p>
+       <p class="body-text mb-3"><strong>t = 2 seconds</strong></p>
+       <p class="body-text mb-2"><strong>For height:</strong> v² = u² - 2gh</p>
+       <p class="body-text mb-2">0 = (20)² - 2(10)h</p>
+       <p class="body-text mb-2">0 = 400 - 20h</p>
+       <p class="body-text mb-2">20h = 400</p>
+       <p class="body-text"><strong>h = 20 meters</strong></p>
+      </div>
+     </div><!-- Problem 5 -->
+     <div class="problem-card p-6 rounded-xl mb-6">
+      <div class="flex items-start gap-3 mb-4"><span class="problem-number font-bold text-xl">Q5.</span>
+       <p class="body-text text-lg flex-1">If the mass of a planet is twice that of Earth and its radius is also twice that of Earth, what will be the acceleration due to gravity on that planet? (g on Earth = 9.8 m/s²)</p>
+      </div><button class="show-solution-btn px-6 py-2 rounded-lg font-semibold transition-all" onclick="toggleSolution(5)"> Show Solution </button>
+      <div id="solution-5" class="solution-box mt-4 p-4 rounded-lg" style="display: none;">
+       <p class="body-text mb-2"><strong>We know:</strong> g = GM/R²</p>
+       <p class="body-text mb-2">For Earth: g₁ = GM₁/R₁²</p>
+       <p class="body-text mb-2">For planet: g₂ = GM₂/R₂²</p>
+       <p class="body-text mb-2"><strong>Given:</strong> M₂ = 2M₁ and R₂ = 2R₁</p>
+       <p class="body-text mb-2">g₂ = G(2M₁)/(2R₁)²</p>
+       <p class="body-text mb-2">g₂ = 2GM₁/4R₁²</p>
+       <p class="body-text mb-2">g₂ = (1/2) × GM₁/R₁²</p>
+       <p class="body-text mb-2">g₂ = g₁/2</p>
+       <p class="body-text mb-2">g₂ = 9.8/2</p>
+       <p class="body-text"><strong>g₂ = 4.9 m/s²</strong></p>
+      </div>
+     </div><!-- Problem 6 -->
+     <div class="problem-card p-6 rounded-xl mb-6">
+      <div class="flex items-start gap-3 mb-4"><span class="problem-number font-bold text-xl">Q6.</span>
+       <p class="body-text text-lg flex-1">A body is moving in a circular path of radius 5 m with a speed of 10 m/s. Calculate the centripetal acceleration.</p>
+      </div><button class="show-solution-btn px-6 py-2 rounded-lg font-semibold transition-all" onclick="toggleSolution(6)"> Show Solution </button>
+      <div id="solution-6" class="solution-box mt-4 p-4 rounded-lg" style="display: none;">
+       <p class="body-text mb-2"><strong>Given:</strong> r = 5 m, v = 10 m/s</p>
+       <p class="body-text mb-2"><strong>To find:</strong> Centripetal acceleration (a)</p>
+       <p class="body-text mb-2"><strong>Using:</strong> a = v²/r</p>
+       <p class="body-text mb-2">a = (10)²/5</p>
+       <p class="body-text mb-2">a = 100/5</p>
+       <p class="body-text"><strong>a = 20 m/s²</strong></p>
+      </div>
+     </div><!-- Problem 7 -->
+     <div class="problem-card p-6 rounded-xl">
+      <div class="flex items-start gap-3 mb-4"><span class="problem-number font-bold text-xl">Q7.</span>
+       <p class="body-text text-lg flex-1">Calculate the escape velocity from the surface of Earth. (Given: G = 6.67 × 10⁻¹¹ N⋅m²/kg², Mass of Earth = 6 × 10²⁴ kg, Radius of Earth = 6.4 × 10⁶ m)</p>
+      </div><button class="show-solution-btn px-6 py-2 rounded-lg font-semibold transition-all" onclick="toggleSolution(7)"> Show Solution </button>
+      <div id="solution-7" class="solution-box mt-4 p-4 rounded-lg" style="display: none;">
+       <p class="body-text mb-2"><strong>Given:</strong> G = 6.67 × 10⁻¹¹ N⋅m²/kg²</p>
+       <p class="body-text mb-2">M = 6 × 10²⁴ kg, R = 6.4 × 10⁶ m</p>
+       <p class="body-text mb-2"><strong>Using:</strong> v<sub>e</sub> = √(2GM/R)</p>
+       <p class="body-text mb-2">v<sub>e</sub> = √(2 × 6.67 × 10⁻¹¹ × 6 × 10²⁴ / 6.4 × 10⁶)</p>
+       <p class="body-text mb-2">v<sub>e</sub> = √(80.04 × 10¹³ / 6.4 × 10⁶)</p>
+       <p class="body-text mb-2">v<sub>e</sub> = √(12.5 × 10⁷)</p>
+       <p class="body-text mb-2">v<sub>e</sub> = 3.54 × 10³·⁵</p>
+       <p class="body-text"><strong>v<sub>e</sub> ≈ 11.2 km/s or 11,200 m/s</strong></p>
+      </div>
+     </div>
+    </section><!-- Summary Section -->
+    <section class="summary-section rounded-2xl p-8">
+     <h2 class="section-heading text-3xl font-bold mb-4 text-center">📚 Quick Summary</h2>
+     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="summary-card p-6 rounded-xl">
+       <h3 class="law-heading text-xl font-bold mb-2">Key Concepts</h3>
+       <ul class="body-text list-disc ml-6 space-y-2">
+        <li>All objects with mass attract each other</li>
+        <li>Planets orbit in ellipses (Kepler's 1st Law)</li>
+        <li>g = 9.8 m/s² on Earth's surface</li>
+        <li>All objects fall at same rate in vacuum</li>
+       </ul>
+      </div>
+      <div class="summary-card p-6 rounded-xl">
+       <h3 class="law-heading text-xl font-bold mb-2">Important Formulas</h3>
+       <ul class="body-text list-disc ml-6 space-y-2">
+        <li>F = G(m₁m₂)/r² (Universal gravitation)</li>
+        <li>g = GM/R² (Surface gravity)</li>
+        <li>F = mv²/r (Centripetal force)</li>
+        <li>v<sub>e</sub> = √(2GM/R) (Escape velocity)</li>
+       </ul>
+      </div>
+     </div>
+    </section>
+   </main>
+  </div>
+  <script>
+    const defaultConfig = {
+      main_title: "Gravity & Motion Explorer",
+      subtitle: "Understanding the Forces That Shape Our Universe",
+      background_color: "#f8fafc",
+      card_color: "#ffffff",
+      text_color: "#1e293b",
+      accent_color: "#3b82f6",
+      secondary_accent_color: "#8b5cf6",
+      font_family: "system-ui",
+      font_size: 16
+    };
+
+    let config = {};
+
+    async function onConfigChange(newConfig) {
+      Object.assign(config, newConfig);
+      
+      const mainTitle = config.main_title || defaultConfig.main_title;
+      const subtitle = config.subtitle || defaultConfig.subtitle;
+      const backgroundColor = config.background_color || defaultConfig.background_color;
+      const cardColor = config.card_color || defaultConfig.card_color;
+      const textColor = config.text_color || defaultConfig.text_color;
+      const accentColor = config.accent_color || defaultConfig.accent_color;
+      const secondaryAccentColor = config.secondary_accent_color || defaultConfig.secondary_accent_color;
+      const fontFamily = config.font_family || defaultConfig.font_family;
+      const baseFontStack = 'system-ui, -apple-system, sans-serif';
+      const fontSize = config.font_size || defaultConfig.font_size;
+
+      document.getElementById('mainWrapper').style.backgroundColor = backgroundColor;
+      document.getElementById('mainTitle').textContent = mainTitle;
+      document.getElementById('subtitle').textContent = subtitle;
+
+      const headerSection = document.querySelector('.header-section');
+      headerSection.style.backgroundColor = cardColor;
+
+      const allCards = document.querySelectorAll('.content-card');
+      allCards.forEach(card => {
+        card.style.backgroundColor = cardColor;
+      });
+
+      const allText = document.querySelectorAll('.body-text, .section-heading, .law-heading, .main-heading, .subtitle-text');
+      allText.forEach(el => {
+        el.style.color = textColor;
+        el.style.fontFamily = `${fontFamily}, ${baseFontStack}`;
+      });
+
+      document.querySelector('.main-heading').style.fontSize = `${fontSize * 2.5}px`;
+      document.querySelector('.subtitle-text').style.fontSize = `${fontSize * 1.25}px`;
+      
+      document.querySelectorAll('.section-heading').forEach(el => {
+        el.style.fontSize = `${fontSize * 1.875}px`;
+      });
+      
+      document.querySelectorAll('.law-heading').forEach(el => {
+        el.style.fontSize = `${fontSize * 1.25}px`;
+      });
+      
+      document.querySelectorAll('.body-text').forEach(el => {
+        el.style.fontSize = `${fontSize * 1.125}px`;
+      });
+
+      document.querySelectorAll('.formula-text').forEach(el => {
+        el.style.fontSize = `${fontSize * 1.125}px`;
+      });
+
+      const formulaBoxes = document.querySelectorAll('.formula-box');
+      formulaBoxes.forEach(box => {
+        box.style.backgroundColor = accentColor + '20';
+        box.style.borderLeft = `4px solid ${accentColor}`;
+      });
+
+      const insightBoxes = document.querySelectorAll('.insight-box');
+      insightBoxes.forEach(box => {
+        box.style.backgroundColor = secondaryAccentColor + '20';
+        box.style.borderLeft = `4px solid ${secondaryAccentColor}`;
+      });
+
+      const summarySection = document.querySelector('.summary-section');
+      if (summarySection) {
+        summarySection.style.backgroundColor = cardColor;
+        summarySection.style.borderTop = `4px solid ${accentColor}`;
+      }
+
+      const summaryCards = document.querySelectorAll('.summary-card');
+      summaryCards.forEach(card => {
+        card.style.backgroundColor = backgroundColor;
+      });
+
+      const comparisonBox = document.querySelector('.comparison-box');
+      if (comparisonBox) {
+        comparisonBox.style.backgroundColor = accentColor + '15';
+      }
+
+      const planetCards = document.querySelectorAll('.planet-card');
+      planetCards.forEach(card => {
+        card.style.backgroundColor = backgroundColor;
+      });
+
+      const actionText = document.querySelectorAll('.action-text');
+      actionText.forEach(el => {
+        el.style.color = accentColor;
+      });
+
+      // Style problem cards
+      const problemCards = document.querySelectorAll('.problem-card');
+      problemCards.forEach(card => {
+        card.style.backgroundColor = backgroundColor;
+        card.style.border = `2px solid ${accentColor}30`;
+      });
+
+      const problemNumbers = document.querySelectorAll('.problem-number');
+      problemNumbers.forEach(num => {
+        num.style.color = accentColor;
+      });
+
+      const solutionButtons = document.querySelectorAll('.show-solution-btn');
+      solutionButtons.forEach(btn => {
+        btn.style.backgroundColor = accentColor;
+        btn.style.color = '#ffffff';
+      });
+
+      const solutionBoxes = document.querySelectorAll('.solution-box');
+      solutionBoxes.forEach(box => {
+        box.style.backgroundColor = secondaryAccentColor + '20';
+        box.style.borderLeft = `4px solid ${secondaryAccentColor}`;
+      });
+    }
+
+    function toggleSolution(problemNumber) {
+      const solution = document.getElementById(`solution-${problemNumber}`);
+      const button = event.target;
+      
+      if (solution.style.display === 'none') {
+        solution.style.display = 'block';
+        button.textContent = 'Hide Solution';
+      } else {
+        solution.style.display = 'none';
+        button.textContent = 'Show Solution';
+      }
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => {
+              config.background_color = value;
+              if (window.elementSdk) {
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            }
+          },
+          {
+            get: () => config.card_color || defaultConfig.card_color,
+            set: (value) => {
+              config.card_color = value;
+              if (window.elementSdk) {
+                window.elementSdk.setConfig({ card_color: value });
+              }
+            }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => {
+              config.text_color = value;
+              if (window.elementSdk) {
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            }
+          },
+          {
+            get: () => config.accent_color || defaultConfig.accent_color,
+            set: (value) => {
+              config.accent_color = value;
+              if (window.elementSdk) {
+                window.elementSdk.setConfig({ accent_color: value });
+              }
+            }
+          },
+          {
+            get: () => config.secondary_accent_color || defaultConfig.secondary_accent_color,
+            set: (value) => {
+              config.secondary_accent_color = value;
+              if (window.elementSdk) {
+                window.elementSdk.setConfig({ secondary_accent_color: value });
+              }
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || defaultConfig.font_family,
+          set: (value) => {
+            config.font_family = value;
+            if (window.elementSdk) {
+              window.elementSdk.setConfig({ font_family: value });
+            }
+          }
+        },
+        fontSizeable: {
+          get: () => config.font_size || defaultConfig.font_size,
+          set: (value) => {
+            config.font_size = value;
+            if (window.elementSdk) {
+              window.elementSdk.setConfig({ font_size: value });
+            }
+          }
+        }
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ["main_title", config.main_title || defaultConfig.main_title],
+        ["subtitle", config.subtitle || defaultConfig.subtitle]
+      ]);
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9b2c488aa0453e1c',t:'MTc2NjUzOTMwMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
